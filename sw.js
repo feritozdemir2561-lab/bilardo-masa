@@ -1,16 +1,25 @@
 // Çevrimdışı çalışma: ilk açılışta sayfa ve dosyaları telefona kaydeder, sonra internetsiz açılır.
 // Yeni sürüm yayınlanınca CACHE adı değişir; eski kayıt silinir.
-const CACHE = 'bilardo-mx25jj73'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'bilardo-mx25ojpi'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(CORE);
-    // Derlemenin adı değişen dosyaları (assets/…): sayfadan okunur ve ilk açılışta kaydedilir
-    const html = await (await fetch('./index.html', { cache: 'no-store' })).text();
+    // Sayfa TEK taze istekle alınır ve hem './' hem './index.html' olarak kaydedilir; dosya listesi de aynı sayfadan okunur.
+    // (2026-11-29: sayfa ile dosya listesi ayrı isteklerle alınınca sunucu önbelleğindeki eski sayfa kaydedilip yeni dosyalarla
+    // karışabiliyordu → beyaz/siyah ekran.)
+    const res = await fetch('./index.html', { cache: 'no-store' });
+    if (!res.ok) throw new Error('index.html ' + res.status);
+    const html = await res.clone().text();
+    await c.put('./index.html', res.clone());
+    await c.put('./', res);
+    const others = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
     const assets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => m[1]);
-    await c.addAll(assets);
+    await Promise.all([...others, ...assets].map(async (u) => {
+      const r = await fetch(u, { cache: 'reload' });
+      if (!r.ok) throw new Error(u + ' ' + r.status);
+      await c.put(u, r);
+    }));
     await self.skipWaiting();
   })());
 });

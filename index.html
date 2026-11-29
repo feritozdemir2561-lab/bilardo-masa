@@ -11,6 +11,27 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" href="./icon-192.png" />
     <title>Üç Bant Bilardo</title>
+    <script>
+      // Kendini onaran açılış (2026-11-29, kullanıcı: "uygulama açılmıyor"): program dosyası yüklenemezse (telefondaki eski kayıt ile
+      // sunucudaki sürüm uyuşmazsa) önbelleği ve çevrimdışı kaydı temizleyip bir kez yeniden yükle.
+      (function () {
+        var KEY = 'bilardo-heal';
+        function heal() {
+          try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (e) { return; }
+          var jobs = [];
+          if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+          if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+          Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && /\/assets\//.test(t.src || t.href || '')) heal();
+        }, true);
+        // Program 8 saniyede başlamazsa da (masa çizilmedi) aynı onarım
+        setTimeout(function () { if (!document.querySelector('#stage svg')) heal(); }, 8000);
+        window.addEventListener('load', function () { setTimeout(function () { try { if (document.querySelector('#stage svg')) sessionStorage.removeItem(KEY); } catch (e) {} }, 3000); });
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-BFEvLtKr.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BEyMT0Ad.css">
   </head>
