@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: ilk açılışta sayfa ve dosyaları telefona kaydeder, sonra internetsiz açılır.
 // Yeni sürüm yayınlanınca CACHE adı değişir; eski kayıt silinir.
-const CACHE = 'bilardo-mx2ejd3u'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
+const CACHE = 'bilardo-mx2fnf3o'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
     const others = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
     // Sayfanın doğrudan istediği dosyalar + derlemenin bütün dosyaları (3D gibi sonradan yüklenen parçalar; vite.config.ts yazar)
     const listed = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => m[1]);
-    const assets = [...new Set([...listed, ...["./assets/index-18naW-uZ.css","./assets/index-jXCngMsX.js","./assets/view3d-DhFgoyz7.js"]])];
+    const assets = [...new Set([...listed, ...["./assets/index-BXlZ074l.js","./assets/index-C2MTFcLD.css","./assets/view3d-BzRTTYYH.js"]])];
     await Promise.all([...others, ...assets].map(async (u) => {
       const r = await fetch(u, { cache: 'reload' });
       if (!r.ok) throw new Error(u + ' ' + r.status);
