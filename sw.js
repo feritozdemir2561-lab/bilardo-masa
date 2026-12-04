@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: ilk açılışta sayfa ve dosyaları telefona kaydeder, sonra internetsiz açılır.
 // Yeni sürüm yayınlanınca CACHE adı değişir; eski kayıt silinir.
-const CACHE = 'bilardo-mx8ycooj'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
+const CACHE = 'bilardo-mx8ztm8r'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
     const others = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
     // Sayfanın doğrudan istediği dosyalar + derlemenin bütün dosyaları (3D gibi sonradan yüklenen parçalar; vite.config.ts yazar)
     const listed = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => m[1]);
-    const assets = [...new Set([...listed, ...["./assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff","./assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","./assets/great-vibes-latin-400-normal-BAZ173uY.woff","./assets/great-vibes-latin-400-normal-q5-78SH_.woff2","./assets/index-DIV3I8ux.js","./assets/index-DJt770GQ.css","./assets/play3d-DKL93t-b.js","./assets/portre-DIdLxwgn.jpg","./assets/salon-BtHGHVqR.js","./assets/sampiyon-BbtoHQWO.jpg","./assets/view3d-C3tjY8Hy.js","./assets/vurus-CnQX3gkY.jpg"]])];
+    const assets = [...new Set([...listed, ...["./assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff","./assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","./assets/great-vibes-latin-400-normal-BAZ173uY.woff","./assets/great-vibes-latin-400-normal-q5-78SH_.woff2","./assets/index-CaHd0WHV.js","./assets/index-Dz-0V4gg.css","./assets/play3d-Dbh9T7fC.js","./assets/portre-DIdLxwgn.jpg","./assets/salon-D1-dLwok.js","./assets/sampiyon-BbtoHQWO.jpg","./assets/view3d-CEky8Bg8.js","./assets/vurus-CnQX3gkY.jpg"]])];
     await Promise.all([...others, ...assets].map(async (u) => {
       const r = await fetch(u, { cache: 'reload' });
       if (!r.ok) throw new Error(u + ' ' + r.status);
