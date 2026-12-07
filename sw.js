@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: ilk açılışta sayfa ve dosyaları telefona kaydeder, sonra internetsiz açılır.
 // Yeni sürüm yayınlanınca CACHE adı değişir; eski kayıt silinir.
-const CACHE = 'bilardo-mxcymfq7'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
+const CACHE = 'bilardo-mxd03ze5'; // derlemede sürüm kimliğiyle değiştirilir (vite.config.ts)
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
     const others = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
     // Sayfanın doğrudan istediği dosyalar + derlemenin bütün dosyaları (3D gibi sonradan yüklenen parçalar; vite.config.ts yazar)
     const listed = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => m[1]);
-    const assets = [...new Set([...listed, ...["./assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff","./assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","./assets/great-vibes-latin-400-normal-BAZ173uY.woff","./assets/great-vibes-latin-400-normal-q5-78SH_.woff2","./assets/index-ClO11bEV.css","./assets/index-DFV32wxx.js","./assets/play3d-DtuDuViA.js","./assets/puro-DPUsrV3C.jpg","./assets/salon-2dInbUD8.js","./assets/soyut-DFHQsHuL.jpg","./assets/view3d-CX2FvK_b.js"]])];
+    const assets = [...new Set([...listed, ...["./assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff","./assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","./assets/great-vibes-latin-400-normal-BAZ173uY.woff","./assets/great-vibes-latin-400-normal-q5-78SH_.woff2","./assets/index-ClO11bEV.css","./assets/index-DOVKnv3U.js","./assets/play3d-CxaYuWdN.js","./assets/puro-DPUsrV3C.jpg","./assets/salon-2dInbUD8.js","./assets/soyut-DFHQsHuL.jpg","./assets/view3d-B1K8UV0c.js"]])];
     await Promise.all([...others, ...assets].map(async (u) => {
       const r = await fetch(u, { cache: 'reload' });
       if (!r.ok) throw new Error(u + ' ' + r.status);
